@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: a1a-car-wash
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:./a1a-car-wash;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+  flyway:
+    enabled: false
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+app:
+  aes:
+    secret: ${APP_AES_SECRET:a1a-local-aes-secret-32-bytes!}
+  jwt:
+    secret: ${APP_JWT_SECRET:troque-esta-chave-em-producao-a1a-car-wash-2026-segura}
+    expiration-seconds: ${APP_JWT_EXPIRATION_SECONDS:28800}
+  seed:
+    gerente-email: ${APP_GERENTE_EMAIL:gerente@a1acarwash.com.br}
+    gerente-senha: ${APP_GERENTE_SENHA:admin123}
+    demo-data: ${APP_SEED_DEMO_DATA:true}

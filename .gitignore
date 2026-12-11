@@ -1,0 +1,16 @@
+target/
+*.mv.db
+*.trace.db
+.mvn/
+*.jar
+*.war
+*.class
+node_modules/
+dist/
+build/
+.next/
+*.log
+.idea/
+.vscode/
+.env
+.env.*
